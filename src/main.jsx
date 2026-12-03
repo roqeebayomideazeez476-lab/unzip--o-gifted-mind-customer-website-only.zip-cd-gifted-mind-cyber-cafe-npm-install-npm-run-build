@@ -1,37 +1,29 @@
 
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App.jsx';
 import './style.css';
 
-class ErrorBoundary extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = { error: null };
-  }
+const root = createRoot(document.getElementById('root'));
 
-  static getDerivedStateFromError(error) {
-    return { error };
-  }
-
-  render() {
-    if (this.state.error) {
-      return (
-        <div style={{padding: 25, color: 'red', background: 'white'}}>
-          <h2>Website Error</h2>
-          <pre style={{whiteSpace: 'pre-wrap'}}>
-            {this.state.error.message}
-          </pre>
-          <p>Please send this error to support.</p>
-        </div>
-      );
-    }
-    return this.props.children;
-  }
-}
-
-createRoot(document.getElementById('root')).render(
-  <ErrorBoundary>
-    <App />
-  </ErrorBoundary>
+root.render(
+  <div style={{ padding: 30, fontFamily: 'Arial' }}>
+    <h2>Gifted Mind</h2>
+    <p>Loading website...</p>
+  </div>
 );
+
+import('./App.jsx')
+  .then(({ default: App }) => {
+    root.render(<App />);
+  })
+  .catch((error) => {
+    root.render(
+      <div style={{ padding: 25, color: 'red' }}>
+        <h2>Website loading error</h2>
+        <pre style={{ whiteSpace: 'pre-wrap' }}>
+          {error.message}
+        </pre>
+      </div>
+    );
+  });
+
